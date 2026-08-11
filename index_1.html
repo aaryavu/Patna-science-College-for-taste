@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Patna Science College — Patna, Bihar</title>
+<meta name="description" content="Patna Science College, Patna, Bihar — official website. Academics, departments, campus, facilities, notices and admissions information.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --navy-950:#0a1526;
+  --navy-900:#0d1c33;
+  --navy-800:#122a4a;
+  --navy-700:#1a3a63;
+  --blue-500:#2f6fb8;
+  --cyan-400:#5fd0d9;
+  --brass-400:#c9a668;
+  --brass-300:#dcc190;
+  --paper-50:#f7f5ef;
+  --paper-100:#eeebe1;
+  --ink-900:#101418;
+  --gray-500:#7c8896;
+  --gray-300:#c4cbd3;
+  --white:#ffffff;
+
+  --font-display:'Fraunces', 'Georgia', serif;
+  --font-body:'Inter', -apple-system, sans-serif;
+  --font-mono:'IBM Plex Mono', monospace;
+
+  --ease:cubic-bezier(.22,1,.36,1);
+  --container:1240px;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:var(--font-body);
+  background:var(--paper-50);
+  color:var(--ink-900);
+  overflow-x:hidden;
+  line-height:1.5;
+}
+img{display:block;max-width:100%;}
+a{color:inherit;text-decoration:none;}
+button{font-family:inherit;cursor:pointer;border:none;background:none;}
+.wrap{max-width:var(--container);margin:0 auto;padding:0 32px;}
+
+::selection{background:var(--brass-400);color:var(--navy-950);}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:0.01ms !important;scroll-behavior:auto !important;}
+}
+
+:focus-visible{outline:2px solid var(--brass-400);outline-offset:3px;}
+
+.eyebrow{
+  font-family:var(--font-mono);
+  font-size:12px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--brass-400);
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:18px;
+}
+.eyebrow::before{
+  content:'';
+  width:26px;height:1px;
+  background:var(--brass-400);
+}
+
+h1,h2,h3,h4{font-family:var(--font-display);font-weight:600;letter-spacing:-.01em;}
+
+/* ===== PRELOADER ===== */
+#preloader{
+  position:fixed;inset:0;z-index:9999;
+  background:var(--navy-950);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  transition:opacity .9s var(--ease), visibility .9s var(--ease);
+}
+#preloader.hide{opacity:0;visibility:hidden;pointer-events:none;}
+#orbit-canvas{width:180px;height:180px;}
+.preload-word{
+  font-family:var(--font-display);
+  color:var(--paper-50);
+  font-size:clamp(20px,4vw,30px);
+  letter-spacing:.06em;
+  margin-top:28px;
+  display:flex;gap:2px;
+  overflow:hidden;
+}
+.preload-word span{
+  display:inline-block;
+  opacity:0;
+  transform:translateY(100%);
+  animation:letterUp .6s var(--ease) forwards;
+}
+@keyframes letterUp{to{opacity:1;transform:translateY(0);}}
+.preload-sub{
+  font-family:var(--font-mono);
+  font-size:11px;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:var(--cyan-400);
+  margin-top:10px;
+  opacity:0;
+  animation:fadeIn .8s var(--ease) 1.4s forwards;
+}
+@keyframes fadeIn{to{opacity:.75;}}
+.preload-bar{
+  width:200px;height:1px;background:rgba(255,255,255,.12);
+  margin-top:24px;position:relative;overflow:hidden;
+}
+.preload-bar::after{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:0%;
+  background:var(--brass-400);
+  animation:loadBar 2.2s var(--ease) forwards;
+}
+@keyframes loadBar{to{width:100%;}}
+
+/* ===== NAVBAR ===== */
+#navbar{
+  position:fixed;top:0;left:0;right:0;z-index:900;
+  padding:22px 0;
+  transition:padding .4s var(--ease), background .4s var(--ease), backdrop-filter .4s var(--ease), box-shadow .4s var(--ease);
+}
+#navbar .nav-inner{
+  display:flex;align-items:center;justify-content:space-between;
+}
+#navbar.scrolled{
+  padding:14px 0;
+  background:rgba(10,21,38,.72);
+  backdrop-filter:blur(16px) saturate(140%);
+  -webkit-backdrop-filter:blur(16px) saturate(140%);
+  box-shadow:0 1px 0 rgba(255,255,255,.06);
+}
+.nav-logo{
+  display:flex;align-items:center;gap:12px;
+  color:var(--white);
+  font-family:var(--font-display);
+}
+.nav-mark{
+  width:38px;height:38px;border-radius:50%;
+  border:1px solid var(--brass-400);
+  display:flex;align-items:center;justify-content:center;
+  position:relative;flex-shrink:0;
+}
+.nav-mark::before,.nav-mark::after{
+  content:'';position:absolute;border:1px solid rgba(201,166,104,.5);border-radius:50%;
+}
+.nav-mark::before{width:26px;height:26px;transform:rotate(30deg);}
+.nav-mark::after{width:14px;height:14px;background:var(--brass-400);border:none;}
+.nav-logo-text{display:flex;flex-direction:column;line-height:1.15;}
+.nav-logo-text b{font-size:16px;font-weight:600;}
+.nav-logo-text small{font-family:var(--font-mono);font-size:9.5px;letter-spacing:.16em;color:var(--cyan-400);text-transform:uppercase;}
+
+.nav-links{display:flex;gap:2px;align-items:center;}
+.nav-links a{
+  color:rgba(255,255,255,.82);
+  font-size:14px;padding:9px 15px;border-radius:100px;
+  position:relative;transition:color .3s;
+}
+.nav-links a:hover{color:var(--white);}
+.nav-links a::after{
+  content:'';position:absolute;left:15px;right:15px;bottom:5px;height:1px;
+  background:var(--brass-400);transform:scaleX(0);transform-origin:left;
+  transition:transform .35s var(--ease);
+}
+.nav-links a:hover::after{transform:scaleX(1);}
+
+.nav-cta{
+  padding:10px 20px;border-radius:100px;
+  background:var(--brass-400);color:var(--navy-950);
+  font-size:13.5px;font-weight:600;
+  transition:background .3s,transform .3s;
+}
+.nav-cta:hover{background:var(--brass-300);transform:translateY(-1px);}
+
+.nav-toggle{
+  display:none;flex-direction:column;gap:5px;
+  width:34px;height:34px;align-items:center;justify-content:center;
+}
+.nav-toggle span{width:20px;height:1.5px;background:var(--white);transition:transform .35s,opacity .35s;}
+.nav-toggle.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg);}
+.nav-toggle.open span:nth-child(2){opacity:0;}
+.nav-toggle.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg);}
+
+#mobile-menu{
+  position:fixed;inset:0;z-index:850;
+  background:var(--navy-950);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  transform:translateY(-100%);transition:transform .5s var(--ease);
+}
+#mobile-menu.open{transform:translateY(0);}
+#mobile-menu a{
+  font-family:var(--font-display);font-size:28px;color:var(--paper-50);padding:14px 0;
+}
+
+/* ===== HERO ===== */
+#hero{
+  position:relative;min-height:100vh;
+  display:flex;align-items:flex-end;
+  overflow:hidden;
+  background:var(--navy-950);
+}
+#hero-img-wrap{
+  position:absolute;inset:0;
+  overflow:hidden;
+}
+#hero-img{
+  position:absolute;inset:-4%;
+  width:108%;height:108%;
+  object-fit:cover;object-position:center 40%;
+  filter:saturate(.9) contrast(1.02);
+  transition:transform .2s linear;
+}
+.hero-scrim{
+  position:absolute;inset:0;
+  background:
+    linear-gradient(180deg, rgba(10,15,26,.55) 0%, rgba(10,15,26,.35) 30%, rgba(9,15,28,.55) 68%, rgba(8,13,24,.96) 100%),
+    linear-gradient(90deg, rgba(8,13,24,.55) 0%, rgba(8,13,24,.05) 45%);
+}
+#hero-particles{position:absolute;inset:0;pointer-events:none;opacity:.55;}
+
+.hero-content{
+  position:relative;z-index:3;
+  width:100%;
+  padding:0 0 96px;
+}
+.hero-content .wrap{width:100%;}
+.hero-eyebrow{
+  font-family:var(--font-mono);color:var(--cyan-400);
+  font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;
+  margin-bottom:22px;opacity:0;
+}
+.hero-title{
+  font-size:clamp(44px, 8vw, 96px);
+  color:var(--white);
+  line-height:.98;
+  letter-spacing:-.01em;
+  max-width:16ch;
+}
+.hero-title .line{display:block;overflow:hidden;}
+.hero-title .line span{display:inline-block;transform:translateY(110%);}
+.hero-sub{
+  font-family:var(--font-display);font-style:italic;font-weight:400;
+  color:var(--brass-300);
+  font-size:clamp(18px,2.4vw,26px);
+  margin-top:22px;max-width:32ch;
+  opacity:0;
+}
+.hero-loc{
+  font-family:var(--font-mono);font-size:13px;color:var(--gray-300);
+  margin-top:16px;letter-spacing:.03em;opacity:0;
+}
+.hero-cta-row{display:flex;gap:16px;margin-top:44px;flex-wrap:wrap;opacity:0;}
+.btn{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:15px 28px;border-radius:100px;
+  font-size:14.5px;font-weight:600;letter-spacing:.01em;
+  transition:transform .35s var(--ease), background .35s, box-shadow .35s, color .35s;
+}
+.btn-primary{
+  background:var(--brass-400);color:var(--navy-950);
+}
+.btn-primary:hover{background:var(--paper-50);transform:translateY(-2px);box-shadow:0 12px 30px -8px rgba(201,166,104,.5);}
+.btn-ghost{
+  border:1px solid rgba(255,255,255,.35);color:var(--white);
+  backdrop-filter:blur(6px);
+}
+.btn-ghost:hover{border-color:var(--white);background:rgba(255,255,255,.08);transform:translateY(-2px);}
+.btn-dark{border:1px solid rgba(16,20,24,.25);color:var(--ink-900);}
+.btn-dark:hover{background:var(--ink-900);color:var(--paper-50);transform:translateY(-2px);}
+
+.scroll-cue{
+  position:absolute;right:36px;bottom:38px;z-index:3;
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+  color:rgba(255,255,255,.6);
+}
+.scroll-cue span{font-family:var(--font-mono);font-size:10px;letter-spacing:.2em;writing-mode:vertical-rl;}
+.scroll-line{width:1px;height:52px;background:rgba(255,255,255,.25);position:relative;overflow:hidden;}
+.scroll-line::after{content:'';position:absolute;top:-100%;left:0;right:0;height:100%;background:var(--brass-400);animation:scrollDown 2.2s ease-in-out infinite;}
+@keyframes scrollDown{50%{top:100%;}100%{top:100%;}}
+
+@media (max-width:720px){
+  #hero{align-items:flex-end;}
+  .hero-content{padding-bottom:64px;}
+  .scroll-cue{display:none;}
+}
+
+section{position:relative;}
+.section-pad{padding:120px 0;}
+@media (max-width:720px){.section-pad{padding:76px 0;}}
+
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .9s var(--ease), transform .9s var(--ease);}
+.reveal.in{opacity:1;transform:translateY(0);}
+.reveal-delay-1.in{transition-delay:.1s;}
+.reveal-delay-2.in{transition-delay:.2s;}
+.reveal-delay-3.in{transition-delay:.3s;}
+
+.section-head{max-width:640px;margin-bottom:56px;}
+.section-head h2{font-size:clamp(30px,4.2vw,48px);color:var(--ink-900);}
+.section-head p{margin-top:16px;color:var(--gray-500);font-size:16px;max-width:52ch;}
+.section-head.on-dark h2{color:var(--white);}
+.section-head.on-dark p{color:var(--gray-300);}
+
+/* ===== ABOUT ===== */
+#about{background:var(--paper-50);}
+.about-grid{
+  display:grid;grid-template-columns:.9fr 1.1fr;gap:72px;align-items:center;
+}
+.about-media{position:relative;}
+.about-media-frame{
+  position:relative;border-radius:2px;overflow:hidden;
+  box-shadow:0 40px 70px -30px rgba(16,20,24,.35);
+}
+.about-media-frame img{width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform .8s var(--ease);}
+.about-media:hover .about-media-frame img{transform:scale(1.04);}
+.about-ring{
+  position:absolute;width:130px;height:130px;
+  border:1px solid var(--brass-400);border-radius:50%;
+  top:-38px;right:-38px;z-index:-1;opacity:.6;
+}
+.about-tag{
+  position:absolute;bottom:-22px;left:-22px;
+  background:var(--navy-950);color:var(--paper-50);
+  padding:18px 22px;border-radius:2px;
+  font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;
+  box-shadow:0 20px 40px -16px rgba(10,21,38,.5);
+  max-width:220px;
+}
+.about-tag b{display:block;font-family:var(--font-display);font-size:20px;color:var(--brass-300);font-weight:600;letter-spacing:0;margin-bottom:4px;}
+.about-copy p{color:#3d4650;font-size:16.5px;line-height:1.75;margin-bottom:18px;}
+.placeholder-note{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--font-mono);font-size:11.5px;color:var(--blue-500);
+  background:rgba(47,111,184,.08);border:1px dashed rgba(47,111,184,.35);
+  padding:8px 14px;border-radius:6px;margin:14px 0 22px;
+}
+@media (max-width:860px){
+  .about-grid{grid-template-columns:1fr;gap:56px;}
+  .about-tag{position:static;margin-top:18px;max-width:none;}
+  .about-ring{display:none;}
+}
+
+/* ===== 3D CAMPUS EXPERIENCE ===== */
+#campus{background:var(--navy-950);color:var(--white);overflow:hidden;position:relative;}
+#campus-particles{position:absolute;inset:0;opacity:.35;pointer-events:none;}
+.tilt-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:26px;
+  perspective:1200px;position:relative;z-index:2;
+}
+.tilt-card{
+  position:relative;border-radius:4px;overflow:hidden;
+  background:var(--navy-800);
+  aspect-ratio:3/4;
+  transform-style:preserve-3d;
+  transition:transform .1s linear, box-shadow .4s var(--ease);
+  cursor:pointer;
+}
+.tilt-card.big{grid-row:span 2;aspect-ratio:auto;}
+.tilt-card img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  transition:transform .6s var(--ease), filter .6s var(--ease);
+  filter:saturate(.92) brightness(.92);
+}
+.tilt-card:hover img{transform:scale(1.08);filter:saturate(1.05) brightness(1);}
+.tilt-card:hover{box-shadow:0 30px 60px -18px rgba(0,0,0,.6);}
+.tilt-card-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(180deg, transparent 40%, rgba(8,13,24,.9) 100%);
+  display:flex;flex-direction:column;justify-content:flex-end;padding:24px;
+}
+.tilt-card-overlay h4{font-size:19px;color:var(--white);font-weight:600;}
+.tilt-card-overlay span{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan-400);margin-bottom:6px;display:block;}
+.tilt-card-placeholder{
+  position:absolute;inset:0;
+  border:1px dashed rgba(255,255,255,.22);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+  color:rgba(255,255,255,.4);text-align:center;padding:20px;
+}
+.tilt-card-placeholder svg{opacity:.5;}
+.tilt-card-placeholder small{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.06em;}
+
+@media (max-width:900px){
+  .tilt-grid{grid-template-columns:1fr 1fr;}
+  .tilt-card.big{grid-row:span 1;aspect-ratio:3/4;}
+}
+@media (max-width:560px){
+  .tilt-grid{grid-template-columns:1fr;}
+}
+
+/* ===== ACADEMICS ===== */
+#academics{background:var(--paper-100);}
+.academic-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;}
+.aca-card{
+  background:var(--white);border:1px solid rgba(16,20,24,.08);
+  padding:32px 26px;border-radius:4px;
+  transition:transform .45s var(--ease), box-shadow .45s var(--ease), border-color .45s;
+  position:relative;overflow:hidden;
+}
+.aca-card:hover{transform:translateY(-8px);box-shadow:0 30px 50px -24px rgba(16,20,24,.25);border-color:var(--brass-400);}
+.aca-num{font-family:var(--font-mono);font-size:11px;color:var(--brass-400);letter-spacing:.1em;}
+.aca-icon{width:44px;height:44px;margin:18px 0 20px;color:var(--navy-800);}
+.aca-card h3{font-size:19px;margin-bottom:10px;}
+.aca-card p{font-size:14px;color:var(--gray-500);line-height:1.6;}
+@media (max-width:900px){.academic-grid{grid-template-columns:1fr 1fr;}}
+@media (max-width:560px){.academic-grid{grid-template-columns:1fr;}}
+
+/* ===== DEPARTMENTS ===== */
+#departments{background:var(--paper-50);}
+.dept-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(16,20,24,.1);border:1px solid rgba(16,20,24,.1);}
+.dept-card{
+  background:var(--paper-50);padding:34px 26px;
+  transition:background .4s;position:relative;min-height:230px;
+  display:flex;flex-direction:column;
+}
+.dept-card:hover{background:var(--white);}
+.dept-icon{width:38px;height:38px;color:var(--brass-400);margin-bottom:20px;}
+.dept-card h3{font-size:18px;margin-bottom:8px;}
+.dept-card p{font-size:13.5px;color:var(--gray-500);line-height:1.6;flex:1;}
+.dept-explore{
+  margin-top:18px;font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--navy-800);display:inline-flex;align-items:center;gap:6px;
+}
+.dept-explore svg{width:12px;height:12px;transition:transform .3s;}
+.dept-card:hover .dept-explore svg{transform:translateX(4px);}
+@media (max-width:900px){.dept-grid{grid-template-columns:1fr 1fr;}}
+@media (max-width:560px){.dept-grid{grid-template-columns:1fr;}}
+
+/* ===== WHY CHOOSE US ===== */
+#why{background:var(--navy-950);color:var(--white);}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:rgba(255,255,255,.08);}
+.why-card{background:var(--navy-950);padding:40px 30px;transition:background .4s;}
+.why-card:hover{background:var(--navy-800);}
+.why-icon{width:36px;height:36px;color:var(--cyan-400);margin-bottom:22px;}
+.why-card h3{font-size:18px;margin-bottom:10px;color:var(--white);}
+.why-card p{font-size:14px;color:var(--gray-300);line-height:1.65;}
+@media (max-width:900px){.why-grid{grid-template-columns:1fr 1fr;}}
+@media (max-width:560px){.why-grid{grid-template-columns:1fr;}}
+
+/* ===== FACILITIES ===== */
+#facilities{background:var(--paper-100);}
+.fac-grid{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:220px;gap:18px;}
+.fac-item{
+  position:relative;border-radius:4px;overflow:hidden;
+  border:1px solid rgba(16,20,24,.08);
+}
+.fac-item.tall{grid-row:span 2;}
+.fac-item img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease);}
+.fac-item:hover img{transform:scale(1.06);}
+.fac-label{
+  position:absolute;left:0;right:0;bottom:0;padding:16px 18px;
+  background:linear-gradient(0deg, rgba(8,13,24,.85), transparent);
+  color:var(--white);font-size:14.5px;font-weight:600;
+}
+.fac-placeholder{
+  width:100%;height:100%;
+  background:repeating-linear-gradient(135deg, rgba(16,20,24,.04) 0 10px, transparent 10px 20px);
+  border:1px dashed rgba(16,20,24,.18);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  color:var(--gray-500);
+}
+.fac-placeholder small{font-family:var(--font-mono);font-size:10.5px;}
+@media (max-width:860px){.fac-grid{grid-template-columns:1fr 1fr;grid-auto-rows:180px;}}
+@media (max-width:560px){.fac-grid{grid-template-columns:1fr;}.fac-item.tall{grid-row:span 1;}}
+
+/* ===== GALLERY ===== */
+#gallery{background:var(--paper-50);}
+.gallery-filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:40px;}
+.filter-btn{
+  font-family:var(--font-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;
+  padding:9px 18px;border-radius:100px;border:1px solid rgba(16,20,24,.15);
+  color:var(--gray-500);transition:all .3s;
+}
+.filter-btn:hover{border-color:var(--navy-800);color:var(--ink-900);}
+.filter-btn.active{background:var(--navy-950);border-color:var(--navy-950);color:var(--white);}
+.masonry{columns:3 260px;column-gap:18px;}
+.masonry-item{
+  break-inside:avoid;margin-bottom:18px;border-radius:4px;overflow:hidden;
+  position:relative;cursor:pointer;
+  transform-style:preserve-3d;
+  transition:transform .12s linear;
+}
+.masonry-item img{width:100%;display:block;transition:transform .6s var(--ease), filter .6s;}
+.masonry-item:hover img{transform:scale(1.07);filter:brightness(.85);}
+.masonry-cat{
+  position:absolute;top:12px;left:12px;
+  font-family:var(--font-mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;
+  background:rgba(8,13,24,.65);color:var(--paper-50);padding:6px 10px;border-radius:100px;
+  backdrop-filter:blur(4px);
+  opacity:0;transition:opacity .3s;
+}
+.masonry-item:hover .masonry-cat{opacity:1;}
+.masonry-item.hidden{display:none;}
+.masonry-placeholder{
+  aspect-ratio:4/5;background:var(--paper-100);
+  border:1px dashed rgba(16,20,24,.2);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--gray-500);
+}
+.masonry-placeholder small{font-family:var(--font-mono);font-size:10px;text-align:center;padding:0 16px;}
+
+#lightbox{
+  position:fixed;inset:0;z-index:1000;background:rgba(6,10,18,.96);
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;visibility:hidden;transition:opacity .4s var(--ease),visibility .4s;
+  backdrop-filter:blur(6px);
+}
+#lightbox.open{opacity:1;visibility:visible;}
+#lightbox img{max-width:min(90vw,1000px);max-height:82vh;object-fit:contain;border-radius:3px;box-shadow:0 40px 80px rgba(0,0,0,.6);
+  transform:scale(.92);transition:transform .4s var(--ease);}
+#lightbox.open img{transform:scale(1);}
+#lightbox-close{
+  position:absolute;top:28px;right:32px;color:var(--white);width:42px;height:42px;
+  border:1px solid rgba(255,255,255,.3);border-radius:50%;display:flex;align-items:center;justify-content:center;
+  transition:background .3s,transform .3s;
+}
+#lightbox-close:hover{background:rgba(255,255,255,.12);transform:rotate(90deg);}
+#lightbox-cap{position:absolute;bottom:34px;left:0;right:0;text-align:center;color:var(--gray-300);font-family:var(--font-mono);font-size:12px;letter-spacing:.05em;}
+
+@media (max-width:860px){.masonry{columns:2 180px;}}
+@media (max-width:520px){.masonry{columns:1;}}
+
+/* ===== NOTICES ===== */
+#notices{background:var(--paper-100);}
+.notice-list{border-top:1px solid rgba(16,20,24,.12);}
+.notice-item{
+  display:grid;grid-template-columns:100px 1fr auto;gap:24px;align-items:center;
+  padding:24px 0;border-bottom:1px solid rgba(16,20,24,.12);
+  transition:padding-left .4s var(--ease);
+}
+.notice-item:hover{padding-left:12px;}
+.notice-date{font-family:var(--font-mono);font-size:12px;color:var(--brass-400);letter-spacing:.05em;}
+.notice-item h4{font-size:17px;font-weight:600;}
+.notice-tag{font-family:var(--font-mono);font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--gray-500);margin-top:4px;display:block;}
+.notice-link{
+  font-family:var(--font-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;
+  display:flex;align-items:center;gap:6px;color:var(--navy-800);white-space:nowrap;
+}
+.notice-link svg{width:12px;height:12px;transition:transform .3s;}
+.notice-item:hover .notice-link svg{transform:translateX(4px);}
+@media (max-width:640px){
+  .notice-item{grid-template-columns:1fr;gap:6px;}
+  .notice-link{margin-top:6px;}
+}
+.sample-flag{
+  display:inline-flex;align-items:center;gap:8px;margin-top:26px;
+  font-family:var(--font-mono);font-size:11.5px;color:var(--gray-500);
+}
+.sample-flag::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--brass-400);}
+
+/* ===== MAP / LOCATION ===== */
+#location{background:var(--navy-950);color:var(--white);}
+.loc-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid rgba(255,255,255,.12);}
+.loc-info{padding:56px;}
+.loc-info h2{font-size:34px;color:var(--white);margin-bottom:20px;}
+.loc-row{display:flex;gap:16px;padding:18px 0;border-top:1px solid rgba(255,255,255,.1);}
+.loc-row:first-of-type{border-top:none;}
+.loc-row svg{width:20px;height:20px;color:var(--brass-400);flex-shrink:0;margin-top:2px;}
+.loc-row b{display:block;font-size:14px;margin-bottom:3px;}
+.loc-row span{font-size:14px;color:var(--gray-300);}
+.map-visual{
+  position:relative;background:
+    linear-gradient(rgba(20,35,60,.9),rgba(20,35,60,.9)),
+    repeating-linear-gradient(0deg, transparent 0 39px, rgba(95,208,217,.12) 39px 40px),
+    repeating-linear-gradient(90deg, transparent 0 39px, rgba(95,208,217,.12) 39px 40px);
+  min-height:340px;display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+}
+.map-pin{position:relative;display:flex;flex-direction:column;align-items:center;}
+.map-pin-dot{width:16px;height:16px;border-radius:50%;background:var(--brass-400);position:relative;box-shadow:0 0 0 6px rgba(201,166,104,.18);}
+.map-pin-dot::after{
+  content:'';position:absolute;inset:-14px;border:1px solid rgba(201,166,104,.5);border-radius:50%;
+  animation:pulse 2.4s ease-out infinite;
+}
+@keyframes pulse{0%{transform:scale(.5);opacity:1;}100%{transform:scale(2.4);opacity:0;}}
+.map-pin-label{margin-top:14px;font-family:var(--font-mono);font-size:11.5px;color:var(--paper-50);background:rgba(8,13,24,.7);padding:8px 14px;border-radius:100px;white-space:nowrap;}
+@media (max-width:860px){.loc-grid{grid-template-columns:1fr;}.loc-info{padding:42px 28px;}}
+
+/* ===== CONTACT ===== */
+#contact{background:var(--paper-50);}
+.contact-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:70px;}
+.contact-field-list{display:flex;flex-direction:column;gap:0;}
+.cf-item{padding:22px 0;border-top:1px solid rgba(16,20,24,.12);}
+.cf-item:first-child{border-top:none;}
+.cf-item span{display:block;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-500);margin-bottom:6px;}
+.cf-item b{font-size:16px;font-weight:500;color:var(--ink-900);}
+.cf-placeholder{color:var(--gray-500);font-style:italic;font-weight:400;font-size:15px;}
+
+.form-group{margin-bottom:22px;}
+.form-group label{display:block;font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--gray-500);margin-bottom:8px;}
+.form-group input,.form-group textarea{
+  width:100%;border:none;border-bottom:1px solid rgba(16,20,24,.25);
+  background:transparent;padding:12px 2px;font-family:var(--font-body);font-size:15.5px;color:var(--ink-900);
+  transition:border-color .3s;
+}
+.form-group input:focus,.form-group textarea:focus{border-color:var(--navy-800);outline:none;}
+.form-group textarea{resize:vertical;min-height:110px;}
+#contact-status{margin-top:16px;font-family:var(--font-mono);font-size:12.5px;color:var(--blue-500);min-height:18px;}
+@media (max-width:860px){.contact-grid{grid-template-columns:1fr;gap:48px;}}
+
+/* ===== FOOTER ===== */
+footer{background:var(--navy-950);color:var(--gray-300);position:relative;overflow:hidden;padding:80px 0 30px;}
+#footer-particles{position:absolute;inset:0;opacity:.4;pointer-events:none;}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.1fr;gap:50px;position:relative;z-index:2;}
+.footer-brand h3{color:var(--white);font-size:22px;margin-bottom:14px;}
+.footer-brand p{font-size:14px;line-height:1.7;color:var(--gray-500);max-width:32ch;}
+.footer-col h4{font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--brass-400);margin-bottom:18px;}
+.footer-col a{display:block;font-size:14px;color:var(--gray-300);padding:6px 0;transition:color .3s,transform .3s;}
+.footer-col a:hover{color:var(--white);transform:translateX(3px);}
+.footer-social{display:flex;gap:12px;margin-top:6px;}
+.footer-social a{
+  width:38px;height:38px;border:1px solid rgba(255,255,255,.16);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;padding:0;
+}
+.footer-social a:hover{border-color:var(--brass-400);background:rgba(201,166,104,.1);transform:none;}
+.footer-bottom{
+  margin-top:70px;padding-top:26px;border-top:1px solid rgba(255,255,255,.1);
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
+  font-size:12.5px;color:var(--gray-500);position:relative;z-index:2;
+}
+@media (max-width:860px){.footer-grid{grid-template-columns:1fr 1fr;}}
+@media (max-width:560px){.footer-grid{grid-template-columns:1fr;}}
+
+@media (max-width:960px){
+  .nav-links,.nav-cta{display:none;}
+  .nav-toggle{display:flex;}
+}
+</style>
+</head>
+<body>
+
+<div id="preloader">
+  <canvas id="orbit-canvas" width="180" height="180"></canvas>
+  <div class="preload-word" id="preload-word"></div>
+  <div class="preload-sub">Bihar &middot; Science Education</div>
+  <div class="preload-bar"></div>
+</div>
+
+<nav id="navbar">
+  <div class="wrap nav-inner">
+    <a href="#hero" class="nav-logo">
+      <span class="nav-mark"></span>
+      <span class="nav-logo-text"><b>Patna Science College</b><small>Patna &middot; Bihar</small></span>
+    </a>
+    <div class="nav-links">
+      <a href="#hero">Home</a>
+      <a href="#about">About</a>
+      <a href="#academics">Academics</a>
+      <a href="#departments">Departments</a>
+      <a href="#campus">Campus</a>
+      <a href="#facilities">Facilities</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#notices">Notices</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a href="#contact" class="nav-cta">Enquire</a>
+    <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div id="mobile-menu">
+  <a href="#hero">Home</a>
+  <a href="#about">About</a>
+  <a href="#academics">Academics</a>
+  <a href="#departments">Departments</a>
+  <a href="#campus">Campus</a>
+  <a href="#facilities">Facilities</a>
+  <a href="#gallery">Gallery</a>
+  <a href="#notices">Notices</a>
+  <a href="#contact">Contact</a>
+</div>
+
+<section id="hero">
+  <div id="hero-img-wrap">
+    <img id="hero-img" src="assets/campus-main.jpg" alt="Main academic building of Patna Science College, Patna">
+    <div class="hero-scrim"></div>
+    <canvas id="hero-particles"></canvas>
+  </div>
+  <div class="hero-content">
+    <div class="wrap">
+      <div class="hero-eyebrow" id="an-eyebrow">Government &middot; Science Education &middot; Patna, Bihar</div>
+      <h1 class="hero-title" id="an-title">
+        <span class="line"><span>Patna Science</span></span>
+        <span class="line"><span>College</span></span>
+      </h1>
+      <p class="hero-sub" id="an-sub">A legacy of excellence in science education</p>
+      <p class="hero-loc" id="an-loc">Patna Science College &middot; Patna, Bihar, India</p>
+      <div class="hero-cta-row" id="an-cta">
+        <a href="#about" class="btn btn-primary">Explore College</a>
+        <a href="#campus" class="btn btn-ghost">Discover Campus</a>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-cue"><span>SCROLL</span><div class="scroll-line"></div></div>
+</section>
+
+<section id="about" class="section-pad">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-media reveal">
+        <div class="about-ring"></div>
+        <div class="about-media-frame">
+          <img src="assets/campus-main.jpg" alt="Academic building at Patna Science College">
+        </div>
+        <div class="about-tag"><b>Est. —</b>Founding year to be confirmed</div>
+      </div>
+      <div class="about-copy reveal reveal-delay-1">
+        <div class="eyebrow">About the College</div>
+        <h2 style="font-size:clamp(28px,3.6vw,42px);margin-bottom:22px;">A campus built for the study of science</h2>
+        <p>Patna Science College is a science education institution located in Patna, the capital of Bihar. The college's main academic building, pictured here, reflects the institutional architecture typical of established government colleges in the region.</p>
+        <div class="placeholder-note">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          Placeholder — detailed history, founding year and affiliation to be supplied and inserted here.
+        </div>
+        <p>Further information about the college's academic mission, affiliations, and achievements will appear in this section once provided. This site is built so that every paragraph here can be updated directly without changing the design.</p>
+        <a href="#academics" class="btn btn-dark" style="margin-top:8px;">Read More</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="campus" class="section-pad">
+  <canvas id="campus-particles"></canvas>
+  <div class="wrap">
+    <div class="section-head on-dark reveal">
+      <div class="eyebrow">Explore Our Campus</div>
+      <h2>Walk the grounds, virtually</h2>
+      <p>Tilt-responsive views of the campus. More photographs can be added to this grid as they become available.</p>
+    </div>
+    <div class="tilt-grid">
+      <div class="tilt-card big" data-tilt data-lightbox data-full="assets/campus-main.jpg" data-cap="Main academic building">
+        <img src="assets/campus-main.jpg" alt="Main academic building, front facade">
+        <div class="tilt-card-overlay"><span>Main Building</span><h4>Academic Block</h4></div>
+      </div>
+      <div class="tilt-card" data-tilt>
+        <div class="tilt-card-placeholder">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          <small>Library — photo pending</small>
+        </div>
+      </div>
+      <div class="tilt-card" data-tilt>
+        <div class="tilt-card-placeholder">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          <small>Laboratory — photo pending</small>
+        </div>
+      </div>
+      <div class="tilt-card" data-tilt>
+        <div class="tilt-card-placeholder">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          <small>Classroom — photo pending</small>
+        </div>
+      </div>
+      <div class="tilt-card" data-tilt>
+        <div class="tilt-card-placeholder">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          <small>Grounds — photo pending</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="academics" class="section-pad">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Academics</div>
+      <h2>Programs of study</h2>
+      <p>Exact course listings will replace these placeholders once official program details are supplied.</p>
+    </div>
+    <div class="academic-grid">
+      <div class="aca-card reveal reveal-delay-1">
+        <div class="aca-num">01</div>
+        <div class="aca-icon"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M22 10L12 4 2 10l10 6 10-6z"/><path d="M6 12v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg></div>
+        <h3>Undergraduate Programs</h3>
+        <p>Program Details — to be confirmed and added.</p>
+      </div>
+      <div class="aca-card reveal reveal-delay-2">
+        <div class="aca-num">02</div>
+        <div class="aca-icon"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 2l2.5 6.5L21 11l-6.5 2.5L12 20l-2.5-6.5L3 11l6.5-2.5z"/></svg></div>
+        <h3>Postgraduate Programs</h3>
+        <p>Program Details — to be confirmed and added.</p>
+      </div>
+      <div class="aca-card reveal reveal-delay-3">
+        <div class="aca-num">03</div>
+        <div class="aca-icon"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="4.2"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(120 12 12)"/></svg></div>
+        <h3>Science Departments</h3>
+        <p>Department Information — see full list below.</p>
+      </div>
+      <div class="aca-card reveal reveal-delay-3">
+        <div class="aca-num">04</div>
+        <div class="aca-icon"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg></div>
+        <h3>Academic Resources</h3>
+        <p>Program Details — to be confirmed and added.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="departments" class="section-pad">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Departments</div>
+      <h2>Fields of study</h2>
+      <p>Listed as commonly-offered science disciplines — to be verified against the college's current, official department list before publishing.</p>
+    </div>
+  </div>
+  <div class="wrap" style="padding:0 32px 0;">
+    <div class="dept-grid"></div>
+  </div>
+</section>
+
+<section id="why" class="section-pad">
+  <div class="wrap">
+    <div class="section-head on-dark reveal">
+      <div class="eyebrow">Why Choose Us</div>
+      <h2>What the college stands for</h2>
+      <p>Editable highlights — replace with verified, specific claims once available. No statistics are implied here.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal">
+        <div class="why-icon"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 2l3 7h7l-5.5 4.5L18.5 21 12 16.5 5.5 21l2-7.5L2 9h7z"/></svg></div>
+        <h3>Academic Excellence</h3>
+        <p>Placeholder description of the college's approach to academic standards.</p>
+      </div>
+      <div class="why-card reveal reveal-delay-1">
+        <div class="why-icon"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a8 8 0 0116 0v1"/></svg></div>
+        <h3>Experienced Faculty</h3>
+        <p>Placeholder description — faculty profiles to be added.</p>
+      </div>
+      <div class="why-card reveal reveal-delay-2">
+        <div class="why-icon"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg></div>
+        <h3>Science-focused Education</h3>
+        <p>Placeholder description of laboratory and coursework emphasis.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-icon"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M8 2v4M16 2v4"/></svg></div>
+        <h3>Modern Learning Environment</h3>
+        <p>Placeholder description of classrooms and study spaces.</p>
+      </div>
+      <div class="why-card reveal reveal-delay-1">
+        <div class="why-icon"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 21V9l9-6 9 6v12"/><path d="M9 21v-8h6v8"/></svg></div>
+        <h3>Campus Facilities</h3>
+        <p>Placeholder description — facility details in the section below.</p>
+      </div>
+      <div class="why-card reveal reveal-delay-2">
+        <div class="why-icon"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 20V10M18 20V4M6 20v-6"/></svg></div>
+        <h3>Student Development</h3>
+        <p>Placeholder description of extracurricular and student support activity.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="facilities" class="section-pad">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Campus Facilities</div>
+      <h2>On the grounds</h2>
+      <p>Only facilities with confirmed information or photographs are shown fully — others remain marked pending.</p>
+    </div>
+    <div class="fac-grid">
+      <div class="fac-item tall reveal">
+        <img src="assets/campus-main.jpg" alt="Main academic building exterior">
+        <div class="fac-label">Main Academic Building</div>
+      </div>
+      <div class="fac-item reveal reveal-delay-1"><div class="fac-placeholder"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg><small>Library</small></div></div>
+      <div class="fac-item reveal reveal-delay-2"><div class="fac-placeholder"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V5a2 2 0 00-2-2h-4M9 3v6l3-3 3 3V3"/></svg><small>Laboratories</small></div></div>
+      <div class="fac-item reveal"><div class="fac-placeholder"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="14" rx="1"/><path d="M8 22h8M12 18v4"/></svg><small>Classrooms</small></div></div>
+      <div class="fac-item reveal reveal-delay-1"><div class="fac-placeholder"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg><small>Sports Grounds</small></div></div>
+      <div class="fac-item reveal reveal-delay-2"><div class="fac-placeholder"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg><small>Student Areas</small></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery" class="section-pad">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Photo Gallery</div>
+      <h2>Campus in pictures</h2>
+      <p>Filter by category. New photographs will populate these tiles as they're added.</p>
+    </div>
+    <div class="gallery-filters">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="campus">Campus</button>
+      <button class="filter-btn" data-filter="events">Events</button>
+      <button class="filter-btn" data-filter="academic">Academic</button>
+      <button class="filter-btn" data-filter="facilities">Facilities</button>
+      <button class="filter-btn" data-filter="student-life">Student Life</button>
+    </div>
+    <div class="masonry" id="masonry">
+      <div class="masonry-item" data-cat="campus" data-lightbox data-full="assets/campus-main.jpg" data-cap="Main academic building — Campus">
+        <span class="masonry-cat">Campus</span>
+        <img src="assets/campus-main.jpg" alt="Main academic building of Patna Science College">
+      </div>
+      <div class="masonry-item" data-cat="academic"><div class="masonry-placeholder" style="aspect-ratio:4/5.4;"><small>Academic photo pending</small></div></div>
+      <div class="masonry-item" data-cat="events"><div class="masonry-placeholder" style="aspect-ratio:4/3.4;"><small>Event photo pending</small></div></div>
+      <div class="masonry-item" data-cat="facilities"><div class="masonry-placeholder" style="aspect-ratio:4/5;"><small>Facility photo pending</small></div></div>
+      <div class="masonry-item" data-cat="student-life"><div class="masonry-placeholder" style="aspect-ratio:4/4.6;"><small>Student life photo pending</small></div></div>
+      <div class="masonry-item" data-cat="campus"><div class="masonry-placeholder" style="aspect-ratio:4/3.8;"><small>Campus photo pending</small></div></div>
+      <div class="masonry-item" data-cat="facilities"><div class="masonry-placeholder" style="aspect-ratio:4/5.2;"><small>Facility photo pending</small></div></div>
+      <div class="masonry-item" data-cat="events"><div class="masonry-placeholder" style="aspect-ratio:4/4.2;"><small>Event photo pending</small></div></div>
+    </div>
+  </div>
+</section>
+
+<div id="lightbox">
+  <button id="lightbox-close" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+  <img id="lightbox-img" src="" alt="">
+  <div id="lightbox-cap"></div>
+</div>
+
+<section id="notices" class="section-pad">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Notice Board</div>
+      <h2>Latest notices</h2>
+    </div>
+    <div class="notice-list">
+      <div class="notice-item reveal">
+        <div class="notice-date">SAMPLE</div>
+        <div><h4>Admission notice — sample placeholder title</h4><span class="notice-tag">Admissions</span></div>
+        <a href="#" class="notice-link">Read More <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+      </div>
+      <div class="notice-item reveal reveal-delay-1">
+        <div class="notice-date">SAMPLE</div>
+        <div><h4>Examination schedule — sample placeholder title</h4><span class="notice-tag">Examinations</span></div>
+        <a href="#" class="notice-link">Read More <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+      </div>
+      <div class="notice-item reveal reveal-delay-2">
+        <div class="notice-date">SAMPLE</div>
+        <div><h4>Campus event announcement — sample placeholder title</h4><span class="notice-tag">Events</span></div>
+        <a href="#" class="notice-link">Read More <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+      </div>
+      <div class="notice-item reveal reveal-delay-3">
+        <div class="notice-date">SAMPLE</div>
+        <div><h4>Department circular — sample placeholder title</h4><span class="notice-tag">Circular</span></div>
+        <a href="#" class="notice-link">Read More <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+      </div>
+    </div>
+    <div class="sample-flag">These are sample/placeholder notices — replace with real, dated announcements.</div>
+  </div>
+</section>
+
+<section id="location" class="section-pad">
+  <div class="wrap">
+    <div class="loc-grid">
+      <div class="loc-info reveal">
+        <div class="eyebrow">Find Us</div>
+        <h2>Patna Science College</h2>
+        <div class="loc-row">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <div><b>Address</b><span>Patna Science College, Patna, Bihar, India</span></div>
+        </div>
+        <div class="loc-row">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          <div><b>Visiting Hours</b><span>To be confirmed</span></div>
+        </div>
+        <div class="loc-row">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
+          <div><b>Coordinates</b><span>Not published — map pin is illustrative only</span></div>
+        </div>
+      </div>
+      <div class="map-visual reveal reveal-delay-1">
+        <div class="map-pin">
+          <div class="map-pin-dot"></div>
+          <div class="map-pin-label">Patna, Bihar</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="section-pad">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Contact</div>
+      <h2>Get in touch</h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-field-list reveal">
+        <div class="cf-item"><span>College Address</span><b class="cf-placeholder">Patna Science College, Patna, Bihar — full address pending</b></div>
+        <div class="cf-item"><span>Phone</span><b class="cf-placeholder">Not yet provided</b></div>
+        <div class="cf-item"><span>Email</span><b class="cf-placeholder">Not yet provided</b></div>
+        <div class="cf-item"><span>Website</span><b class="cf-placeholder">Not yet provided</b></div>
+      </div>
+      <form class="reveal reveal-delay-1" id="contact-form">
+        <div class="form-group"><label for="cf-name">Name</label><input id="cf-name" type="text" required></div>
+        <div class="form-group"><label for="cf-email">Email</label><input id="cf-email" type="email" required></div>
+        <div class="form-group"><label for="cf-msg">Message</label><textarea id="cf-msg" required></textarea></div>
+        <button type="submit" class="btn btn-dark">Send Message</button>
+        <div id="contact-status"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <canvas id="footer-particles"></canvas>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>Patna Science College</h3>
+        <p>Patna, Bihar, India. A dedicated space for the study of the sciences.</p>
+        <div class="footer-social" style="margin-top:22px;">
+          <a href="#" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
+          <a href="#" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+          <a href="#" aria-label="X"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <a href="#about">About</a><a href="#academics">Academics</a><a href="#departments">Departments</a><a href="#gallery">Gallery</a>
+      </div>
+      <div class="footer-col">
+        <h4>Important Links</h4>
+        <a href="#notices">Notices</a><a href="#facilities">Facilities</a><a href="#location">Find Us</a><a href="#contact">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <a href="#contact" style="pointer-events:none;">Patna, Bihar, India</a>
+        <a href="#contact" style="pointer-events:none;">Details pending</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span id="year"></span> Patna Science College. All rights reserved.</span>
+      <span>Content marked "placeholder" pending official confirmation.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+
+(function(){
+  const canvas = document.getElementById('orbit-canvas');
+  const ctx = canvas.getContext('2d');
+  const cx = 90, cy = 90;
+  let t = 0;
+  const orbits = [
+    {r:30, speed:.045, size:3.2, color:'#c9a668'},
+    {r:48, speed:-.03, size:2.4, color:'#5fd0d9'},
+    {r:66, speed:.02, size:2, color:'#f7f5ef'},
+  ];
+  function draw(){
+    ctx.clearRect(0,0,180,180);
+    ctx.strokeStyle = 'rgba(255,255,255,.08)';
+    orbits.forEach(o=>{ ctx.beginPath(); ctx.arc(cx,cy,o.r,0,Math.PI*2); ctx.stroke(); });
+    ctx.fillStyle = '#c9a668'; ctx.beginPath(); ctx.arc(cx,cy,4,0,Math.PI*2); ctx.fill();
+    orbits.forEach(o=>{
+      const a = t*o.speed;
+      const x = cx + Math.cos(a)*o.r, y = cy + Math.sin(a)*o.r*0.5;
+      ctx.beginPath(); ctx.fillStyle = o.color; ctx.arc(x,y,o.size,0,Math.PI*2); ctx.fill();
+    });
+    t++;
+    if(!document.getElementById('preloader').classList.contains('hide')) requestAnimationFrame(draw);
+  }
+  draw();
+
+  const word = "PATNA SCIENCE COLLEGE";
+  const wordEl = document.getElementById('preload-word');
+  word.split('').forEach((ch,i)=>{
+    const span = document.createElement('span');
+    span.textContent = ch === ' ' ? '\u00A0' : ch;
+    span.style.animationDelay = (i*0.028)+'s';
+    wordEl.appendChild(span);
+  });
+
+  window.addEventListener('load', ()=>{
+    setTimeout(()=>{
+      document.getElementById('preloader').classList.add('hide');
+      document.body.style.overflow = '';
+      startHeroAnim();
+    }, 2300);
+  });
+})();
+
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', ()=>{
+  navbar.classList.toggle('scrolled', window.scrollY > 40);
+});
+const navToggle = document.getElementById('nav-toggle');
+const mobileMenu = document.getElementById('mobile-menu');
+navToggle.addEventListener('click', ()=>{
+  navToggle.classList.toggle('open');
+  mobileMenu.classList.toggle('open');
+});
+mobileMenu.querySelectorAll('a').forEach(a=>a.addEventListener('click', ()=>{
+  navToggle.classList.remove('open'); mobileMenu.classList.remove('open');
+}));
+
+function startHeroAnim(){
+  document.querySelectorAll('#an-eyebrow,#an-sub,#an-loc,#an-cta').forEach((el,i)=>{
+    el.style.transition = 'opacity .9s cubic-bezier(.22,1,.36,1), transform .9s cubic-bezier(.22,1,.36,1)';
+    el.style.transform = 'translateY(18px)';
+    setTimeout(()=>{ el.style.opacity = 1; el.style.transform='translateY(0)'; }, 120 + i*130);
+  });
+  document.querySelectorAll('.hero-title .line span').forEach((el,i)=>{
+    el.style.animationDelay = (0.15 + i*0.12)+'s';
+    el.style.animation = 'letterUp .8s cubic-bezier(.22,1,.36,1) forwards';
+  });
+}
+
+const heroImg = document.getElementById('hero-img');
+let baseScrollOffset = 0;
+window.addEventListener('mousemove', (e)=>{
+  const mx = (e.clientX/window.innerWidth - .5) * 24;
+  const my = (e.clientY/window.innerHeight - .5) * 14;
+  heroImg.style.transform = `translate(${mx}px, ${my + baseScrollOffset}px) scale(1.06)`;
+});
+window.addEventListener('scroll', ()=>{
+  const sc = window.scrollY;
+  if(sc < window.innerHeight){
+    baseScrollOffset = sc*0.15;
+    heroImg.style.transform = `translate(0px, ${baseScrollOffset}px) scale(1.06)`;
+  }
+});
+
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+},{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+document.querySelectorAll('[data-tilt]').forEach(card=>{
+  card.addEventListener('mousemove', (e)=>{
+    const r = card.getBoundingClientRect();
+    const px = (e.clientX - r.left)/r.width - .5;
+    const py = (e.clientY - r.top)/r.height - .5;
+    card.style.transform = `perspective(1200px) rotateY(${px*10}deg) rotateX(${-py*10}deg) scale3d(1.02,1.02,1.02)`;
+  });
+  card.addEventListener('mouseleave', ()=>{ card.style.transform = 'perspective(1200px) rotateY(0) rotateX(0) scale3d(1,1,1)'; });
+});
+document.querySelectorAll('.masonry-item').forEach(card=>{
+  card.addEventListener('mousemove', (e)=>{
+    const r = card.getBoundingClientRect();
+    const px = (e.clientX - r.left)/r.width - .5;
+    const py = (e.clientY - r.top)/r.height - .5;
+    card.style.transform = `perspective(900px) rotateY(${px*6}deg) rotateX(${-py*6}deg)`;
+  });
+  card.addEventListener('mouseleave', ()=>{ card.style.transform = 'perspective(900px) rotateY(0) rotateX(0)'; });
+});
+
+const lightbox = document.getElementById('lightbox');
+const lbImg = document.getElementById('lightbox-img');
+const lbCap = document.getElementById('lightbox-cap');
+document.querySelectorAll('[data-lightbox]').forEach(el=>{
+  el.addEventListener('click', ()=>{
+    lbImg.src = el.dataset.full;
+    lbCap.textContent = el.dataset.cap || '';
+    lightbox.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  });
+});
+function closeLightbox(){ lightbox.classList.remove('open'); document.body.style.overflow=''; }
+document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+lightbox.addEventListener('click', (e)=>{ if(e.target===lightbox) closeLightbox(); });
+window.addEventListener('keydown', (e)=>{ if(e.key==='Escape') closeLightbox(); });
+
+const filterBtns = document.querySelectorAll('.filter-btn');
+filterBtns.forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    filterBtns.forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    const f = btn.dataset.filter;
+    document.querySelectorAll('.masonry-item').forEach(item=>{
+      item.classList.toggle('hidden', f!=='all' && item.dataset.cat!==f);
+    });
+  });
+});
+
+document.getElementById('contact-form').addEventListener('submit', function(e){
+  e.preventDefault();
+  document.getElementById('contact-status').textContent = 'Message captured locally — connect a form backend to send it on.';
+  this.reset();
+});
+
+const departments = [
+  {name:'Physics', icon:'M12 2a10 10 0 1010 10A10 10 0 0012 2zm0 4a1 1 0 110 2 1 1 0 010-2zm0 12a6 6 0 116-6 6 6 0 01-6 6z', desc:'Department Information — description pending confirmation.'},
+  {name:'Chemistry', icon:'M9 3h6M10 3v6l-5 8a2 2 0 002 3h10a2 2 0 002-3l-5-8V3', desc:'Department Information — description pending confirmation.'},
+  {name:'Mathematics', icon:'M4 4h16M4 20h16M9 4l6 16M15 4l-6 16', desc:'Department Information — description pending confirmation.'},
+  {name:'Botany', icon:'M12 2C9 5 7 9 7 13a5 5 0 0010 0c0-4-2-8-5-11zM12 22v-8', desc:'Department Information — description pending confirmation.'},
+  {name:'Zoology', icon:'M4 14c0-4 3-7 8-7s8 3 8 7-3 4-8 4-8 0-8-4z M12 7V3 M9 4l1.5 2M15 4l-1.5 2', desc:'Department Information — description pending confirmation.'},
+  {name:'Geology', icon:'M3 20l5-12 4 7 3-5 6 10z', desc:'Department Information — description pending confirmation.'},
+  {name:'Statistics', icon:'M4 20V10M10 20V4M16 20v-7M22 20v-3', desc:'Department Information — description pending confirmation.'},
+  {name:'Computer Science', icon:'M4 4h16v12H4zM9 20h6M12 16v4', desc:'Department Information — description pending confirmation.'},
+];
+const deptGrid = document.querySelector('.dept-grid');
+departments.forEach((d,i)=>{
+  const card = document.createElement('div');
+  card.className = 'dept-card reveal' + (i%4?` reveal-delay-${Math.min(i%4,3)}`:'');
+  card.innerHTML = `
+    <svg class="dept-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="${d.icon}"/></svg>
+    <h3>${d.name}</h3>
+    <p>${d.desc}</p>
+    <span class="dept-explore">Explore <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+  `;
+  deptGrid.appendChild(card);
+  io.observe(card);
+});
+
+function ambientParticles(canvasId, count, colorList){
+  const canvas = document.getElementById(canvasId);
+  if(!canvas) return;
+  const ctx = canvas.getContext('2d');
+  let w,h,particles;
+  function resize(){
+    const parent = canvas.parentElement;
+    w = canvas.width = parent.offsetWidth;
+    h = canvas.height = parent.offsetHeight;
+  }
+  function init(){
+    resize();
+    particles = Array.from({length:count}, ()=>({
+      x: Math.random()*w, y: Math.random()*h,
+      vx:(Math.random()-.5)*.15, vy:(Math.random()-.5)*.15,
+      r: Math.random()*1.6+.6,
+      c: colorList[Math.floor(Math.random()*colorList.length)]
+    }));
+  }
+  function draw(){
+    ctx.clearRect(0,0,w,h);
+    particles.forEach(p=>{
+      p.x+=p.vx; p.y+=p.vy;
+      if(p.x<0||p.x>w) p.vx*=-1;
+      if(p.y<0||p.y>h) p.vy*=-1;
+      ctx.beginPath(); ctx.fillStyle=p.c; ctx.globalAlpha=.7;
+      ctx.arc(p.x,p.y,p.r,0,Math.PI*2); ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  }
+  init(); draw();
+  window.addEventListener('resize', resize);
+}
+if(window.matchMedia('(prefers-reduced-motion: reduce)').matches === false){
+  ambientParticles('hero-particles', 46, ['#5fd0d9','#c9a668','#ffffff']);
+  ambientParticles('campus-particles', 34, ['#5fd0d9','#c9a668']);
+  ambientParticles('footer-particles', 30, ['#5fd0d9','#c9a668']);
+}
+</script>
+</body>
+</html>
